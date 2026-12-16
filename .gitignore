@@ -1,2 +1,4 @@
 /aspc_ki67/
 /aspc_pndrg1/
+/R_scripts/04_cell_population_and_histogram_fbioinfo_raw.R
+/R_scripts/07_confusion_matrix_between_align_and_log_normal.R
