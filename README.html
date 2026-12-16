@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
+  <li><a href="#create-a-folder-to-reproduce-the-result" id="toc-create-a-folder-to-reproduce-the-result" class="nav-link" data-scroll-target="#create-a-folder-to-reproduce-the-result">Create a folder to reproduce the result</a></li>
+  <li><a href="#the-dataset-aspc_pndrg1" id="toc-the-dataset-aspc_pndrg1" class="nav-link" data-scroll-target="#the-dataset-aspc_pndrg1">The dataset aspc_pndrg1</a>
+  <ul>
+  <li><a href="#qpproj_tissue-qupath-project" id="toc-qpproj_tissue-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue-qupath-project">01_qpproj_tissue (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold-qupath-project" id="toc-qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold-qupath-project">02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_stromathreshold-qupath-project" id="toc-qpproj_tissue_stromathreshold-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_stromathreshold-qupath-project">03_qpproj_tissue_stromaThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold_stromathreshold-qupath-project" id="toc-qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold_stromathreshold-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold_stromathreshold-qupath-project">04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_pndrg1andcytokeratinthresholdusinglognormal-qupath-project" id="toc-qpproj_tissue_celldetection_pndrg1andcytokeratinthresholdusinglognormal-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_pndrg1andcytokeratinthresholdusinglognormal-qupath-project">05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal (QuPath project)</a></li>
+  </ul></li>
+  <li><a href="#the-dataset-aspc_ki67" id="toc-the-dataset-aspc_ki67" class="nav-link" data-scroll-target="#the-dataset-aspc_ki67">The dataset aspc_ki67</a>
+  <ul>
+  <li><a href="#qpproj_tissue-qupath-project-1" id="toc-qpproj_tissue-qupath-project-1" class="nav-link" data-scroll-target="#qpproj_tissue-qupath-project-1">01_qpproj_tissue (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_ki67andcytokeratinthreshold-qupath-project" id="toc-qpproj_tissue_celldetection_ki67andcytokeratinthreshold-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_ki67andcytokeratinthreshold-qupath-project">02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_stromathreshold-qupath-project-1" id="toc-qpproj_tissue_stromathreshold-qupath-project-1" class="nav-link" data-scroll-target="#qpproj_tissue_stromathreshold-qupath-project-1">03_qpproj_tissue_stromaThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_ki67andcytokeratinthreshold_stromathreshold-qupath-project" id="toc-qpproj_tissue_celldetection_ki67andcytokeratinthreshold_stromathreshold-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_ki67andcytokeratinthreshold_stromathreshold-qupath-project">04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold (QuPath project)</a></li>
+  <li><a href="#qpproj_tissue_celldetection_ki67andcytokeratinthresholdusinglognormal-qupath-project" id="toc-qpproj_tissue_celldetection_ki67andcytokeratinthresholdusinglognormal-qupath-project" class="nav-link" data-scroll-target="#qpproj_tissue_celldetection_ki67andcytokeratinthresholdusinglognormal-qupath-project">05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal (QuPath project)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="preface" class="level1">
+<h1>Preface</h1>
+<p>This protocol (tries to) ensure(s) the reproduction of majority of (key) results of the <code>qprat</code>-relevant paper.</p>
+<p>You may need to know:</p>
+<blockquote class="blockquote">
+<p>… the general consensus is that scripting leads to reproducibility, but that does not mean reproducible is always correct.</p>
+</blockquote>
+<p><a href="https://forum.image.sc/t/subcellular-detection-within-positive-cells-only-in-qupath/121510/10">Mike Nelson</a></p>
+<p>You may also notice the protocol is not so automatic (i.e., you need to execute the individual step/script).</p>
+<blockquote class="blockquote">
+<p>… it’s often not the best idea to try to run a single script that automates absolutely every part of the analysis of a large number of images. Sometimes it’s better to break the analysis up into smaller pieces - some of which are implemented using a script, and some of which are performed manually.</p>
+</blockquote>
+<p><a href="https://qupath.readthedocs.io/en/stable/docs/scripting/workflows_to_scripts.html">QuPath docs</a></p>
+</section>
+<section id="software" class="level1">
+<h1>Software</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># R packages</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"tidyplots"</span>, <span class="st">"ggplot2"</span>, <span class="st">"dplyr"</span>, <span class="st">"stringr"</span>, <span class="st">"purrr"</span>, <span class="st">"rlang"</span>, <span class="st">"pak"</span>, <span class="st">"beepr"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>versions <span class="ot">&lt;-</span> names <span class="sc">|&gt;</span> </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">map_chr</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">.f =</span> \(x) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(x))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>note <span class="ot">=</span> <span class="fu">rep</span>(<span class="st">"R package"</span>, <span class="fu">length</span>(names))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>softs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">names =</span> <span class="fu">c</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QuPath"</span>, <span class="st">"R"</span>, names, </span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Python"</span>, <span class="st">"sys"</span>, <span class="st">"os"</span>, <span class="st">"pathlib"</span>, <span class="st">"pandas"</span>, <span class="st">"numpy"</span>, <span class="st">"fitter"</span>, <span class="st">"scipy"</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">versions =</span> <span class="fu">c</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"0.7.1"</span>, R.version.string, versions,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"3.13.9"</span>, <span class="st">"Standard library"</span>, <span class="st">"Standard library"</span>, <span class="st">"Standard library"</span>, <span class="st">"2.3.3"</span>, <span class="st">"2.3.5"</span>, <span class="st">"1.8.0"</span>, <span class="st">"1.16.3"</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">note =</span> <span class="fu">c</span>(<span class="st">"QuPath"</span>, <span class="st">"R"</span>, note, <span class="st">"Python"</span>, <span class="fu">rep</span>(<span class="st">"Python package"</span>, <span class="dv">7</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">tab_header</span>(</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Softwares and their versions."</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_label</span>(</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">names =</span> gt<span class="sc">::</span><span class="fu">md</span>(<span class="st">"**Names**"</span>),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">versions =</span> gt<span class="sc">::</span><span class="fu">md</span>(<span class="st">"**Versions**"</span>),</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">note =</span> gt<span class="sc">::</span><span class="fu">md</span>(<span class="st">"**Note**"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">tab_options</span>(<span class="at">table.font.size =</span> <span class="dv">10</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>softs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fyrhxuzmqj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fyrhxuzmqj table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#fyrhxuzmqj thead, #fyrhxuzmqj tbody, #fyrhxuzmqj tfoot, #fyrhxuzmqj tr, #fyrhxuzmqj td, #fyrhxuzmqj th {
+  border-style: none;
+}
+
+#fyrhxuzmqj p {
+  margin: 0;
+  padding: 0;
+}
+
+#fyrhxuzmqj .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 10px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#fyrhxuzmqj .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#fyrhxuzmqj .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#fyrhxuzmqj .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#fyrhxuzmqj .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#fyrhxuzmqj .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#fyrhxuzmqj .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#fyrhxuzmqj .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#fyrhxuzmqj .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#fyrhxuzmqj .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#fyrhxuzmqj .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#fyrhxuzmqj .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#fyrhxuzmqj .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#fyrhxuzmqj .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#fyrhxuzmqj .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fyrhxuzmqj .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#fyrhxuzmqj .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#fyrhxuzmqj .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#fyrhxuzmqj .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fyrhxuzmqj .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#fyrhxuzmqj .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fyrhxuzmqj .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#fyrhxuzmqj .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fyrhxuzmqj .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#fyrhxuzmqj .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#fyrhxuzmqj .gt_left {
+  text-align: left;
+}
+
+#fyrhxuzmqj .gt_center {
+  text-align: center;
+}
+
+#fyrhxuzmqj .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#fyrhxuzmqj .gt_font_normal {
+  font-weight: normal;
+}
+
+#fyrhxuzmqj .gt_font_bold {
+  font-weight: bold;
+}
+
+#fyrhxuzmqj .gt_font_italic {
+  font-style: italic;
+}
+
+#fyrhxuzmqj .gt_super {
+  font-size: 65%;
+}
+
+#fyrhxuzmqj .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#fyrhxuzmqj .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#fyrhxuzmqj .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#fyrhxuzmqj .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#fyrhxuzmqj .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#fyrhxuzmqj .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#fyrhxuzmqj .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#fyrhxuzmqj .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#fyrhxuzmqj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Softwares and their versions.</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="names" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Names</strong></th>
+<th id="versions" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Versions</strong></th>
+<th id="note" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Note</strong></th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">QuPath</td>
+<td class="gt_row gt_left" headers="versions">0.7.1</td>
+<td class="gt_row gt_left" headers="note">QuPath</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">R</td>
+<td class="gt_row gt_left" headers="versions">R version 4.5.3 (2026-03-11 ucrt)</td>
+<td class="gt_row gt_left" headers="note">R</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">tidyplots</td>
+<td class="gt_row gt_left" headers="versions">0.4.0.9000</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">ggplot2</td>
+<td class="gt_row gt_left" headers="versions">4.0.3</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">dplyr</td>
+<td class="gt_row gt_left" headers="versions">1.2.1</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">stringr</td>
+<td class="gt_row gt_left" headers="versions">1.6.0</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">purrr</td>
+<td class="gt_row gt_left" headers="versions">1.2.2</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">rlang</td>
+<td class="gt_row gt_left" headers="versions">1.3.0</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">pak</td>
+<td class="gt_row gt_left" headers="versions">0.9.5</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">beepr</td>
+<td class="gt_row gt_left" headers="versions">2.0.1</td>
+<td class="gt_row gt_left" headers="note">R package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">Python</td>
+<td class="gt_row gt_left" headers="versions">3.13.9</td>
+<td class="gt_row gt_left" headers="note">Python</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">sys</td>
+<td class="gt_row gt_left" headers="versions">Standard library</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">os</td>
+<td class="gt_row gt_left" headers="versions">Standard library</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">pathlib</td>
+<td class="gt_row gt_left" headers="versions">Standard library</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">pandas</td>
+<td class="gt_row gt_left" headers="versions">2.3.3</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">numpy</td>
+<td class="gt_row gt_left" headers="versions">2.3.5</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="names">fitter</td>
+<td class="gt_row gt_left" headers="versions">1.8.0</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="names">scipy</td>
+<td class="gt_row gt_left" headers="versions">1.16.3</td>
+<td class="gt_row gt_left" headers="note">Python package</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>It is just for reference. Software with other versions that are not too far off should also work.</p>
+</section>
+<section id="create-a-folder-to-reproduce-the-result" class="level1">
+<h1>Create a folder to reproduce the result</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"path_to_your_folder_of_interest"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="the-dataset-aspc_pndrg1" class="level1">
+<h1>The dataset aspc_pndrg1</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="qpproj_tissue-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue-qupath-project">01_qpproj_tissue (QuPath project)</h2>
+<ul>
+<li>Create the folder <code>01_qpproj_tissue</code> and drag it to QuPath (i.e., create QuPath project).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1/01_qpproj_tissue"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag the dataset images to QuPath (i.e., add images to the QuPath project).</p></li>
+<li><p>Create the folder <code>01_qpproj_tissue/01_config</code>.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1/01_qpproj_tissue/01_config"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made file <code>channel_config_pndrg1.csv</code>, which setting the infos of channel names and colors, to the folder <code>01_config</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/channel_config_pndrg1.csv"</span>, </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/01_config/"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Within the project folder (i.e., <code>01_qpproj_tissue</code>), create the folder <code>scripts</code> and <code>scripts/functions</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1/01_qpproj_tissue/scripts/"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1/01_qpproj_tissue/scripts/functions/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made two groovy script files, which are for reading csv/txt files and creating log files, to the folder <code>scripts/functions</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/csv_utils.groovy"</span>, </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/scripts/functions/"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/logging_utils.groovy"</span>, </span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/scripts/functions/"</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Create the folder <code>01_qpproj_tissue/classifiers/pixel_classifiers</code> to store the pre-made pixel classifier for tissue classification.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_pndrg1/01_qpproj_tissue/classifiers/pixel_classifiers/"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/01_tissueSelectionBasedOnMaxChannels.json"</span>, </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/classifiers/pixel_classifiers/"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong>: <code>File</code> -&gt; <code>Close project</code>; drag <code>project.qpproj</code> to QuPath.
+<ul>
+<li>It will ensure the groovy code <code>project.version</code> <a href="https://forum.image.sc/t/printing-qupath-version-and-qupath-project-version/123575/2">works</a>.</li>
+</ul></li>
+<li>Run the following two groovy scripts (e.g., <code>Automate</code> -&gt; <code>Script editor</code> -&gt; … -&gt; <code>Run for project</code> …)
+<ul>
+<li><strong>QuPath</strong>: <code>Automate</code> -&gt; <code>Shared scripts...</code> -&gt; <code>Set script directory...</code> to find/set the directory <code>Groovy_scripts</code>. It contains the groovy scripts used in this protocol.</li>
+<li><strong>QuPath</strong>: step_01_renameChannelNamesAndResetChannelColorsPndrg1.groovy (<code>Automate</code> -&gt; <code>Shared scripts...</code>, and choose the right one).</li>
+<li><strong>QuPath</strong>: step_02_tissueAnnotation.groovy.</li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold-qupath-project">02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>01_qpproj_tissue</code>, and paste/rename it to <code>02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/"</span>, </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made file <code>stardist_config.csv</code>, which contains the infos of a model for detecting nuclei/cells, to the folder <code>01_config</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/stardist_config.csv"</span>, </span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/01_config/"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_03_nucleiDetectionAndCellBoundaryApproximation.groovy</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_04_removeLessThan5thAndLargerThan99thNuclearAreaCells.groovy</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_05_exportDetectionsAsCsvAndTxtFiles.groovy</p></li>
+<li><p><strong>R</strong>: 01_pndrg1_and_cytokeratin_thresholding_via_qprat_histogram.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/01_pndrg1_and_cytokeratin_thresholding_via_qprat_histogram.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_06_setClassificationOfDetectionsPndrg1.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_stromathreshold-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_stromathreshold-qupath-project">03_qpproj_tissue_stromaThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>01_qpproj_tissue</code>, and paste/rename it to <code>03_qpproj_tissue_stromaThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/01_qpproj_tissue/"</span>, </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/03_qpproj_tissue_stromaThreshold/"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Within the new project folder, drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_07_exportTissueAnnotationAsTextImage.groovy</p></li>
+<li><p><strong>R</strong>: 02_fibronectin_stroma_thresholding_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/02_fibronectin_stroma_thresholding_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>R</strong>: 02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_pndrg1.R
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+<li>This explains why the default <code>bin_proportion</code> (i.e., 0.33) of the function <code>qprat::hist_align_df()</code> was not used.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made <code>02_img1FibronectinSigma5Threshold4622Template.json</code> (using QuPath) to <code>03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/02_img1FibronectinSigma5Threshold4622Template.json"</span>, </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>R</strong>: 03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_pndrg1.R
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_08_profileAllFibronectinPixelClassifiers.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold_stromathreshold-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_pndrg1andcytokeratinthreshold_stromathreshold-qupath-project">04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold</code>, and paste/rename it to <code>04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/"</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold/"</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the folder <code>03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers</code> to <code>04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold\classifiers\pixel_classifiers</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> <span class="cn">TRUE</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFiles.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><p><strong>R</strong>: 04_cell_population_and_histogram_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/04_cell_population_and_histogram_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 05_cell_histogram_overlay_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/05_cell_histogram_overlay_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 06_cell_histogram_overlay_percentiles_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/06_cell_histogram_overlay_percentiles_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="qpproj_tissue_celldetection_pndrg1andcytokeratinthresholdusinglognormal-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_pndrg1andcytokeratinthresholdusinglognormal-qupath-project">05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold</code>, and paste/rename it to <code>05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/"</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the folder <code>03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers</code> to <code>05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal\classifiers\pixel_classifiers</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> <span class="cn">TRUE</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Remove the folder <code>05_detectionsThreshold</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_delete</span>(<span class="st">"aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/05_detectionsThreshold/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><p><strong>Python</strong>: 01_lognormal_fitting_pndrg1_and_cytokeratin.py</p>
+<ul>
+<li>Open the file and run the scripts row by row.</li>
+</ul></li>
+<li><p><strong>Python</strong>: 02_percentile_threshold_pndrg1.py</p>
+<ul>
+<li>Open the file and run the scripts row by row.</li>
+</ul></li>
+<li><p><strong>R</strong>: 01_pndrg1_and_cytokeratin_thresholding_via_lognormal_histogram.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/01_pndrg1_and_cytokeratin_thresholding_via_lognormal_histogram.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Remove the file <code>02_log\06_setClassificationOfDetections.txt</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_delete</span>(<span class="st">"aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/02_log/06_setClassificationOfDetections.txt"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_06_setClassificationOfDetectionsLogNormalPndrg1.groovy</p>
+<ul>
+<li>It resets detection classifications.</li>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFilesLogNormalPndrg1.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #5 here).</li>
+</ul></li>
+<li><p><strong>R</strong>: 04_cell_population_and_histogram_log_normal_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/04_cell_population_and_histogram_log_normal_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 05_cell_histogram_overlay_log_normal_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/05_cell_histogram_overlay_log_normal_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 06_cell_histogram_overlay_percentiles_log_normal_aspc_pndrg1.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/06_cell_histogram_overlay_percentiles_log_normal_aspc_pndrg1.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="the-dataset-aspc_ki67" class="level1">
+<h1>The dataset aspc_ki67</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="qpproj_tissue-qupath-project-1" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue-qupath-project-1">01_qpproj_tissue (QuPath project)</h2>
+<ul>
+<li>Create the folder <code>01_qpproj_tissue</code> and drag it to QuPath (i.e., create QuPath project).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67/01_qpproj_tissue"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag the dataset images to QuPath (i.e., add images to the QuPath project).</p></li>
+<li><p>Create the folder <code>01_qpproj_tissue/01_config</code>.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67/01_qpproj_tissue/01_config"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made file <code>channel_config_ki67.csv</code>, which setting the infos of channel names and colors, to the folder <code>01_config</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/channel_config_ki67.csv"</span>, </span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/01_config/"</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Within the project folder (i.e., <code>01_qpproj_tissue</code>), create the folder <code>scripts</code> and <code>scripts/functions</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67/01_qpproj_tissue/scripts/"</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67/01_qpproj_tissue/scripts/functions/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made two groovy script files, which are for reading csv/txt files and creating log files, to the folder <code>scripts/functions</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/csv_utils.groovy"</span>, </span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/scripts/functions/"</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/logging_utils.groovy"</span>, </span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/scripts/functions/"</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Create the folder <code>01_qpproj_tissue/classifiers/pixel_classifiers</code> to store the pre-made pixel classifier for tissue classification.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_create</span>(<span class="st">"aspc_ki67/01_qpproj_tissue/classifiers/pixel_classifiers/"</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/01_tissueSelectionBasedOnMaxChannels.json"</span>, </span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/classifiers/pixel_classifiers/"</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong>: <code>File</code> -&gt; <code>Close project</code>; drag <code>project.qpproj</code> to QuPath.
+<ul>
+<li>It will ensure the groovy code <code>project.version</code> <a href="https://forum.image.sc/t/printing-qupath-version-and-qupath-project-version/123575/2">works</a>.</li>
+</ul></li>
+<li>Run the following two groovy scripts (e.g., <code>Automate</code> -&gt; <code>Script editor</code> -&gt; … -&gt; <code>Run for project</code> …)
+<ul>
+<li><strong>QuPath</strong>: <code>Automate</code> -&gt; <code>Shared scripts...</code> -&gt; <code>Set script directory...</code> to find/set the directory <code>Groovy_scripts</code>. It contains the groovy scripts used in this protocol.</li>
+<li><strong>QuPath</strong>: step_00_renameImageName.groovy (<code>Automate</code> -&gt; <code>Shared scripts...</code>, and choose the right one).</li>
+<li><strong>QuPath</strong>: step_01_renameChannelNamesAndResetChannelColorsKi67.groovy.</li>
+<li><strong>QuPath</strong>: step_02_tissueAnnotation.groovy.
+<ul>
+<li>There are two annotations of image #5, and delete the wrong one (i.e., “anno_0”) mannually.</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_celldetection_ki67andcytokeratinthreshold-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_ki67andcytokeratinthreshold-qupath-project">02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>01_qpproj_tissue</code>, and paste/rename it to <code>02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/"</span>, </span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/"</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made file <code>stardist_config.csv</code>, which contains the infos of a model for detecting nuclei/cells, to the folder <code>01_config</code>.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/stardist_config.csv"</span>, </span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/01_config/"</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_03_nucleiDetectionAndCellBoundaryApproximation.groovy</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_04_removeLessThan5thAndLargerThan99thNuclearAreaCells.groovy</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_05_exportDetectionsAsCsvAndTxtFiles.groovy</p></li>
+<li><p><strong>R</strong>: 01_ki67_and_cytokeratin_thresholding_via_qprat_histogram.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/01_ki67_and_cytokeratin_thresholding_via_qprat_histogram.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>R</strong>: 01_cytokeratin_thresholding_bin_proportion_profiling_aspc_ki67.R
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+<li>This explains why the default <code>bin_proportion</code> (i.e., 0.33) of the function <code>qprat::hist_align_df()</code> was not used.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/01_cytokeratin_thresholding_bin_proportion_profiling_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_06_setClassificationOfDetectionsKi67.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_stromathreshold-qupath-project-1" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_stromathreshold-qupath-project-1">03_qpproj_tissue_stromaThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>01_qpproj_tissue</code>, and paste/rename it to <code>03_qpproj_tissue_stromaThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/01_qpproj_tissue/"</span>, </span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/03_qpproj_tissue_stromaThreshold/"</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Within the new project folder, drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_07_exportTissueAnnotationAsTextImage.groovy</p></li>
+<li><p><strong>R</strong>: 02_fibronectin_stroma_thresholding_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/02_fibronectin_stroma_thresholding_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>R</strong>: 02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_ki67.R
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+<li>This explains why the default <code>bin_proportion</code> (i.e., 0.33) of the function <code>qprat::hist_align_df()</code> was not used.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the pre-made <code>02_img1FibronectinSigma5Threshold4622Template.json</code> (using QuPath) to <code>03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_copy</span>(</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre-made-files/02_img1FibronectinSigma5Threshold4622Template.json"</span>, </span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>R</strong>: 03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_ki67.R
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_08_profileAllFibronectinPixelClassifiers.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+</ul>
+</section>
+<section id="qpproj_tissue_celldetection_ki67andcytokeratinthreshold_stromathreshold-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_ki67andcytokeratinthreshold_stromathreshold-qupath-project">04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold</code>, and paste/rename it to <code>04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/"</span>,</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold/"</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the folder <code>03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers</code> to <code>04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold\classifiers\pixel_classifiers</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold/classifiers/pixel_classifiers"</span>,</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> <span class="cn">TRUE</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p>Drag <code>project.qpproj</code> to QuPath.</p></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFiles.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><p><strong>R</strong>: 04_cell_population_and_histogram_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/04_cell_population_and_histogram_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 05_cell_histogram_overlay_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/05_cell_histogram_overlay_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 06_cell_histogram_overlay_percentiles_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/06_cell_histogram_overlay_percentiles_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="qpproj_tissue_celldetection_ki67andcytokeratinthresholdusinglognormal-qupath-project" class="level2">
+<h2 class="anchored" data-anchor-id="qpproj_tissue_celldetection_ki67andcytokeratinthresholdusinglognormal-qupath-project">05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal (QuPath project)</h2>
+<ul>
+<li>Copy the folder <code>02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold</code>, and paste/rename it to <code>05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal</code> (i.e., new project folder).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/"</span>,</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/"</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Copy the folder <code>03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers</code> to <code>05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal\classifiers\pixel_classifiers</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_copy</span>(</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/classifiers/pixel_classifiers/"</span>,</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> <span class="cn">TRUE</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Remove the folder <code>05_detectionsThreshold</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_delete</span>(<span class="st">"aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/05_detectionsThreshold/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><p><strong>Python</strong>: 01_lognormal_fitting_ki67_and_cytokeratin.py</p>
+<ul>
+<li>Open the file and run the scripts row by row.</li>
+</ul></li>
+<li><p><strong>Python</strong>: 02_percentile_threshold_ki67.py</p>
+<ul>
+<li>Open the file and run the scripts row by row.</li>
+</ul></li>
+<li><p><strong>R</strong>: 01_ki67_and_cytokeratin_thresholding_via_lognormal_histogram.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/01_ki67_and_cytokeratin_thresholding_via_lognormal_histogram.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Remove the file <code>02_log\06_setClassificationOfDetections.txt</code></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">file_delete</span>(<span class="st">"aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/02_log/06_setClassificationOfDetections.txt"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_06_setClassificationOfDetectionsLogNormalKi67.groovy</p>
+<ul>
+<li>It resets detection classifications.</li>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><p><strong>QuPath</strong> <code>Run for project</code>: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFilesLogNormalKi67.groovy</p>
+<ul>
+<li>When <code>Run for project</code>, do not select unqualified image(s) (i.e., image #4 here).</li>
+</ul></li>
+<li><p><strong>R</strong>: 04_cell_population_and_histogram_log_normal_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/04_cell_population_and_histogram_log_normal_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 05_cell_histogram_overlay_log_normal_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/05_cell_histogram_overlay_log_normal_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><p><strong>R</strong>: 06_cell_histogram_overlay_percentiles_log_normal_aspc_ki67.R</p>
+<ul>
+<li>Open the file and run the scripts row by row; or run the following code chunk.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R_scripts/06_cell_histogram_overlay_percentiles_log_normal_aspc_ki67.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

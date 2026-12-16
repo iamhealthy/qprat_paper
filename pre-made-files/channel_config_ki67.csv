@@ -1,0 +1,5 @@
+channels,name,r,g,b
+c1,DAPI,0,0,255
+c2,cytokeratin,0,255,0
+c3,fibronectin,255,0,0
+c4,Ki67,255,0,255

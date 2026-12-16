@@ -1,0 +1,716 @@
+---
+toc: true
+toc-depth: 4
+---
+
+# Preface
+
+This protocol (tries to) ensure(s) the reproduction of majority of (key) results of the `qprat`-relevant paper.
+
+You may need to know:
+
+> ... the general consensus is that scripting leads to reproducibility, but that does not mean reproducible is always correct.
+
+[Mike Nelson](https://forum.image.sc/t/subcellular-detection-within-positive-cells-only-in-qupath/121510/10)
+
+You may also notice the protocol is not so automatic (i.e., you need to execute the individual step/script).
+
+> ... it’s often not the best idea to try to run a single script that automates absolutely every part of the analysis of a large number of images. Sometimes it’s better to break the analysis up into smaller pieces - some of which are implemented using a script, and some of which are performed manually.
+
+[QuPath docs](https://qupath.readthedocs.io/en/stable/docs/scripting/workflows_to_scripts.html)
+
+# Software
+
+```{r table_s2}
+#| code-fold: true
+# R packages
+names <- c("tidyplots", "ggplot2", "dplyr", "stringr", "purrr", "rlang", "pak", "beepr")
+versions <- names |> 
+  purrr::map_chr(
+    .f = \(x) {
+      as.character(packageVersion(x))
+    }
+  )
+note = rep("R package", length(names))
+
+softs <- tibble::tibble(
+  names = c(
+    "QuPath", "R", names, 
+    "Python", "sys", "os", "pathlib", "pandas", "numpy", "fitter", "scipy"),
+  versions = c(
+    "0.7.1", R.version.string, versions,
+    "3.13.9", "Standard library", "Standard library", "Standard library", "2.3.3", "2.3.5", "1.8.0", "1.16.3"),
+  note = c("QuPath", "R", note, "Python", rep("Python package", 7))
+) |> 
+  gt::gt() |> 
+  gt::tab_header(
+    title = "Softwares and their versions."
+  ) |> 
+  gt::cols_label(
+    names = gt::md("**Names**"),
+    versions = gt::md("**Versions**"),
+    note = gt::md("**Note**")
+  ) |> 
+  gt::tab_options(table.font.size = 10)
+softs
+```
+
+It is just for reference. Software with other versions that are not too far off should also work.
+
+# Create a folder to reproduce the result
+
+```{r}
+#| eval: false
+fs::dir_create("path_to_your_folder_of_interest")
+```
+
+# The dataset aspc_pndrg1
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_pndrg1")
+```
+
+## 01_qpproj_tissue (QuPath project)
+
+* Create the folder `01_qpproj_tissue` and drag it to QuPath (i.e., create QuPath project).
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_pndrg1/01_qpproj_tissue")
+```
+
+* Drag the dataset images to QuPath (i.e., add images to the QuPath project).
+
+* Create the folder `01_qpproj_tissue/01_config`.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_pndrg1/01_qpproj_tissue/01_config")
+```
+
+* Copy the pre-made file `channel_config_pndrg1.csv`, which setting the infos of channel names and colors, to the folder `01_config`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/channel_config_pndrg1.csv", 
+  "aspc_pndrg1/01_qpproj_tissue/01_config/"
+)
+```
+
+* Within the project folder (i.e., `01_qpproj_tissue`), create the folder `scripts` and `scripts/functions`.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_pndrg1/01_qpproj_tissue/scripts/")
+fs::dir_create("aspc_pndrg1/01_qpproj_tissue/scripts/functions/")
+```
+
+* Copy the pre-made two groovy script files, which are for reading csv/txt files and creating log files, to the folder `scripts/functions`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/csv_utils.groovy", 
+  "aspc_pndrg1/01_qpproj_tissue/scripts/functions/"
+)
+fs::file_copy(
+  "pre-made-files/logging_utils.groovy", 
+  "aspc_pndrg1/01_qpproj_tissue/scripts/functions/"
+)
+```
+
+* Create the folder `01_qpproj_tissue/classifiers/pixel_classifiers` to store the pre-made pixel classifier for tissue classification.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_pndrg1/01_qpproj_tissue/classifiers/pixel_classifiers/")
+fs::file_copy(
+  "pre-made-files/01_tissueSelectionBasedOnMaxChannels.json", 
+  "aspc_pndrg1/01_qpproj_tissue/classifiers/pixel_classifiers/"
+)
+```
+
+* **QuPath**: `File` -> `Close project`; drag `project.qpproj` to QuPath.
+  * It will ensure the groovy code `project.version` [works](https://forum.image.sc/t/printing-qupath-version-and-qupath-project-version/123575/2).
+
+* Run the following two groovy scripts (e.g., `Automate` -> `Script editor` -> ... -> `Run for project` ...)
+  * **QuPath**: `Automate` -> `Shared scripts...` -> `Set script directory...` to find/set the directory `Groovy_scripts`. It contains the groovy scripts used in this protocol.
+  * **QuPath**: step_01_renameChannelNamesAndResetChannelColorsPndrg1.groovy (`Automate` -> `Shared scripts...`, and choose the right one).
+  * **QuPath**: step_02_tissueAnnotation.groovy.
+
+## 02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold (QuPath project)
+
+* Copy the folder `01_qpproj_tissue`, and paste/rename it to `02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/01_qpproj_tissue/", 
+  "aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/"
+)
+```
+
+* Copy the pre-made file `stardist_config.csv`, which contains the infos of a model for detecting nuclei/cells, to the folder `01_config`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/stardist_config.csv", 
+  "aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/01_config/"
+)
+```
+
+* Drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_03_nucleiDetectionAndCellBoundaryApproximation.groovy
+* **QuPath** `Run for project`: step_04_removeLessThan5thAndLargerThan99thNuclearAreaCells.groovy
+* **QuPath** `Run for project`: step_05_exportDetectionsAsCsvAndTxtFiles.groovy
+* **R**: 01_pndrg1_and_cytokeratin_thresholding_via_qprat_histogram.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/01_pndrg1_and_cytokeratin_thresholding_via_qprat_histogram.R")
+```
+
+* **QuPath** `Run for project`: step_06_setClassificationOfDetectionsPndrg1.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+## 03_qpproj_tissue_stromaThreshold (QuPath project)
+
+* Copy the folder `01_qpproj_tissue`, and paste/rename it to `03_qpproj_tissue_stromaThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/01_qpproj_tissue/", 
+  "aspc_pndrg1/03_qpproj_tissue_stromaThreshold/"
+)
+```
+
+* Within the new project folder, drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_07_exportTissueAnnotationAsTextImage.groovy
+
+* **R**: 02_fibronectin_stroma_thresholding_aspc_pndrg1.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/02_fibronectin_stroma_thresholding_aspc_pndrg1.R")
+```
+
+* **R**: 02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_pndrg1.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+  * This explains why the default `bin_proportion` (i.e., 0.33) of the function `qprat::hist_align_df()` was not used.
+
+```{r}
+#| eval: false
+source("R_scripts/02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_pndrg1.R")
+```
+
+* Copy the pre-made `02_img1FibronectinSigma5Threshold4622Template.json` (using QuPath) to `03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/`
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/02_img1FibronectinSigma5Threshold4622Template.json", 
+  "aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"
+)
+```
+
+* **R**: 03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_pndrg1.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_pndrg1.R")
+```
+
+* **QuPath** `Run for project`: step_08_profileAllFibronectinPixelClassifiers.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+## 04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold (QuPath project)
+
+* Copy the folder `02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold`, and paste/rename it to `04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/",
+  "aspc_pndrg1/04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold/"
+)
+```
+
+* Copy the folder `03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers` to `04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold\classifiers\pixel_classifiers`
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/",
+  "aspc_pndrg1/04_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold_stromaThreshold/classifiers/pixel_classifiers/",
+  overwrite = TRUE
+)
+```
+
+* Drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **QuPath** `Run for project`: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFiles.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **R**: 04_cell_population_and_histogram_aspc_pndrg1.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/04_cell_population_and_histogram_aspc_pndrg1.R")
+```
+
+* **R**: 05_cell_histogram_overlay_aspc_pndrg1.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/05_cell_histogram_overlay_aspc_pndrg1.R")
+```
+
+* **R**: 06_cell_histogram_overlay_percentiles_aspc_pndrg1.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/06_cell_histogram_overlay_percentiles_aspc_pndrg1.R")
+```
+
+## 05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal (QuPath project)
+
+* Copy the folder `02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold`, and paste/rename it to `05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/02_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThreshold/",
+  "aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/"
+)
+```
+
+* Copy the folder `03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers` to `05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal\classifiers\pixel_classifiers`
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_pndrg1/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/",
+  "aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/classifiers/pixel_classifiers/",
+  overwrite = TRUE
+)
+```
+
+* Remove the folder `05_detectionsThreshold`
+
+```{r}
+#| eval: false
+fs::dir_delete("aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/05_detectionsThreshold/")
+```
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierPndrg1.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **Python**: 01_lognormal_fitting_pndrg1_and_cytokeratin.py
+
+  * Open the file and run the scripts row by row.
+
+* **Python**: 02_percentile_threshold_pndrg1.py
+
+  * Open the file and run the scripts row by row.
+
+* **R**: 01_pndrg1_and_cytokeratin_thresholding_via_lognormal_histogram.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/01_pndrg1_and_cytokeratin_thresholding_via_lognormal_histogram.R")
+```
+
+* Remove the file `02_log\06_setClassificationOfDetections.txt`
+
+```{r}
+#| eval: false
+fs::file_delete("aspc_pndrg1/05_qpproj_tissue_cellDetection_pndrg1AndCytokeratinThresholdUsingLogNormal/02_log/06_setClassificationOfDetections.txt")
+```
+
+* **QuPath** `Run for project`: step_06_setClassificationOfDetectionsLogNormalPndrg1.groovy
+
+  * It resets detection classifications.
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **QuPath** `Run for project`: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFilesLogNormalPndrg1.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #5 here).
+
+* **R**: 04_cell_population_and_histogram_log_normal_aspc_pndrg1.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/04_cell_population_and_histogram_log_normal_aspc_pndrg1.R")
+```
+
+* **R**: 05_cell_histogram_overlay_log_normal_aspc_pndrg1.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/05_cell_histogram_overlay_log_normal_aspc_pndrg1.R")
+```
+
+* **R**: 06_cell_histogram_overlay_percentiles_log_normal_aspc_pndrg1.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/06_cell_histogram_overlay_percentiles_log_normal_aspc_pndrg1.R")
+```
+
+# The dataset aspc_ki67
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_ki67")
+```
+
+## 01_qpproj_tissue (QuPath project)
+
+* Create the folder `01_qpproj_tissue` and drag it to QuPath (i.e., create QuPath project).
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_ki67/01_qpproj_tissue")
+```
+
+* Drag the dataset images to QuPath (i.e., add images to the QuPath project).
+
+* Create the folder `01_qpproj_tissue/01_config`.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_ki67/01_qpproj_tissue/01_config")
+```
+
+* Copy the pre-made file `channel_config_ki67.csv`, which setting the infos of channel names and colors, to the folder `01_config`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/channel_config_ki67.csv", 
+  "aspc_ki67/01_qpproj_tissue/01_config/"
+)
+```
+
+* Within the project folder (i.e., `01_qpproj_tissue`), create the folder `scripts` and `scripts/functions`.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_ki67/01_qpproj_tissue/scripts/")
+fs::dir_create("aspc_ki67/01_qpproj_tissue/scripts/functions/")
+```
+
+* Copy the pre-made two groovy script files, which are for reading csv/txt files and creating log files, to the folder `scripts/functions`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/csv_utils.groovy", 
+  "aspc_ki67/01_qpproj_tissue/scripts/functions/"
+)
+fs::file_copy(
+  "pre-made-files/logging_utils.groovy", 
+  "aspc_ki67/01_qpproj_tissue/scripts/functions/"
+)
+```
+
+* Create the folder `01_qpproj_tissue/classifiers/pixel_classifiers` to store the pre-made pixel classifier for tissue classification.
+
+```{r}
+#| eval: false
+fs::dir_create("aspc_ki67/01_qpproj_tissue/classifiers/pixel_classifiers/")
+fs::file_copy(
+  "pre-made-files/01_tissueSelectionBasedOnMaxChannels.json", 
+  "aspc_ki67/01_qpproj_tissue/classifiers/pixel_classifiers/"
+)
+```
+
+* **QuPath**: `File` -> `Close project`; drag `project.qpproj` to QuPath.
+  * It will ensure the groovy code `project.version` [works](https://forum.image.sc/t/printing-qupath-version-and-qupath-project-version/123575/2).
+
+* Run the following two groovy scripts (e.g., `Automate` -> `Script editor` -> ... -> `Run for project` ...)
+  * **QuPath**: `Automate` -> `Shared scripts...` -> `Set script directory...` to find/set the directory `Groovy_scripts`. It contains the groovy scripts used in this protocol.
+  * **QuPath**: step_00_renameImageName.groovy (`Automate` -> `Shared scripts...`, and choose the right one).
+  * **QuPath**: step_01_renameChannelNamesAndResetChannelColorsKi67.groovy.
+  * **QuPath**: step_02_tissueAnnotation.groovy.
+    * There are two annotations of image #5, and delete the wrong one (i.e., "anno_0") mannually.
+
+## 02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold (QuPath project)
+
+* Copy the folder `01_qpproj_tissue`, and paste/rename it to `02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/01_qpproj_tissue/", 
+  "aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/"
+)
+```
+
+* Copy the pre-made file `stardist_config.csv`, which contains the infos of a model for detecting nuclei/cells, to the folder `01_config`.
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/stardist_config.csv", 
+  "aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/01_config/"
+)
+```
+
+* Drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_03_nucleiDetectionAndCellBoundaryApproximation.groovy
+* **QuPath** `Run for project`: step_04_removeLessThan5thAndLargerThan99thNuclearAreaCells.groovy
+* **QuPath** `Run for project`: step_05_exportDetectionsAsCsvAndTxtFiles.groovy
+
+* **R**: 01_ki67_and_cytokeratin_thresholding_via_qprat_histogram.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/01_ki67_and_cytokeratin_thresholding_via_qprat_histogram.R")
+```
+
+* **R**: 01_cytokeratin_thresholding_bin_proportion_profiling_aspc_ki67.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+  * This explains why the default `bin_proportion` (i.e., 0.33) of the function `qprat::hist_align_df()` was not used.
+
+```{r}
+#| eval: false
+source("R_scripts/01_cytokeratin_thresholding_bin_proportion_profiling_aspc_ki67.R")
+```
+
+* **QuPath** `Run for project`: step_06_setClassificationOfDetectionsKi67.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+## 03_qpproj_tissue_stromaThreshold (QuPath project)
+
+* Copy the folder `01_qpproj_tissue`, and paste/rename it to `03_qpproj_tissue_stromaThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/01_qpproj_tissue/", 
+  "aspc_ki67/03_qpproj_tissue_stromaThreshold/"
+)
+```
+
+* Within the new project folder, drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_07_exportTissueAnnotationAsTextImage.groovy
+
+* **R**: 02_fibronectin_stroma_thresholding_aspc_ki67.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/02_fibronectin_stroma_thresholding_aspc_ki67.R")
+```
+
+* **R**: 02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_ki67.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+  * This explains why the default `bin_proportion` (i.e., 0.33) of the function `qprat::hist_align_df()` was not used.
+
+```{r}
+#| eval: false
+source("R_scripts/02_fibronectin_stroma_thresholding_bin_proportion_profiling_aspc_ki67.R")
+```
+
+* Copy the pre-made `02_img1FibronectinSigma5Threshold4622Template.json` (using QuPath) to `03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/`
+
+```{r}
+#| eval: false
+fs::file_copy(
+  "pre-made-files/02_img1FibronectinSigma5Threshold4622Template.json", 
+  "aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/"
+)
+```
+
+* **R**: 03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_ki67.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/03_read_modify_and_write_fibronectin_stroma_pixel_classifiers_aspc_ki67.R")
+```
+
+* **QuPath** `Run for project`: step_08_profileAllFibronectinPixelClassifiers.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+## 04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold (QuPath project)
+
+* Copy the folder `02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold`, and paste/rename it to `04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/",
+  "aspc_ki67/04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold/"
+)
+```
+
+* Copy the folder `03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers` to `04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold\classifiers\pixel_classifiers`
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/",
+  "aspc_ki67/04_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold_stromaThreshold/classifiers/pixel_classifiers",
+  overwrite = TRUE
+)
+```
+* Drag `project.qpproj` to QuPath.
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **QuPath** `Run for project`: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFiles.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **R**: 04_cell_population_and_histogram_aspc_ki67.R
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/04_cell_population_and_histogram_aspc_ki67.R")
+```
+
+* **R**: 05_cell_histogram_overlay_aspc_ki67.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/05_cell_histogram_overlay_aspc_ki67.R")
+```
+
+* **R**: 06_cell_histogram_overlay_percentiles_aspc_ki67.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/06_cell_histogram_overlay_percentiles_aspc_ki67.R")
+```
+
+## 05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal (QuPath project)
+
+* Copy the folder `02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold`, and paste/rename it to `05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal` (i.e., new project folder).
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/02_qpproj_tissue_cellDetection_ki67AndCytokeratinThreshold/",
+  "aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/"
+)
+```
+
+* Copy the folder `03_qpproj_tissue_stromaThreshold\classifiers\pixel_classifiers` to `05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal\classifiers\pixel_classifiers`
+
+```{r}
+#| eval: false
+fs::dir_copy(
+  "aspc_ki67/03_qpproj_tissue_stromaThreshold/classifiers/pixel_classifiers/",
+  "aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/classifiers/pixel_classifiers/",
+  overwrite = TRUE
+)
+```
+
+* Remove the folder `05_detectionsThreshold`
+
+```{r}
+#| eval: false
+fs::dir_delete("aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/05_detectionsThreshold/")
+```
+
+* **QuPath** `Run for project`: step_09_prifileSpecificFibronectinPixelClassifierKi67.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **Python**: 01_lognormal_fitting_ki67_and_cytokeratin.py
+
+  * Open the file and run the scripts row by row.
+
+* **Python**: 02_percentile_threshold_ki67.py
+
+  * Open the file and run the scripts row by row.
+
+* **R**: 01_ki67_and_cytokeratin_thresholding_via_lognormal_histogram.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/01_ki67_and_cytokeratin_thresholding_via_lognormal_histogram.R")
+```
+
+* Remove the file `02_log\06_setClassificationOfDetections.txt`
+
+```{r}
+#| eval: false
+fs::file_delete("aspc_ki67/05_qpproj_tissue_cellDetection_ki67AndCytokeratinThresholdUsingLogNormal/02_log/06_setClassificationOfDetections.txt")
+```
+
+* **QuPath** `Run for project`: step_06_setClassificationOfDetectionsLogNormalKi67.groovy
+
+  * It resets detection classifications.
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **QuPath** `Run for project`: step_10_signedDistanceToAnnotationAndExportDetectionsAsCsvAndTxtFilesLogNormalKi67.groovy
+  * When `Run for project`, do not select unqualified image(s) (i.e., image #4 here).
+
+* **R**: 04_cell_population_and_histogram_log_normal_aspc_ki67.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/04_cell_population_and_histogram_log_normal_aspc_ki67.R")
+```
+
+* **R**: 05_cell_histogram_overlay_log_normal_aspc_ki67.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/05_cell_histogram_overlay_log_normal_aspc_ki67.R")
+```
+
+* **R**: 06_cell_histogram_overlay_percentiles_log_normal_aspc_ki67.R
+
+  * Open the file and run the scripts row by row; or run the following code chunk.
+
+```{r}
+#| eval: false
+source("R_scripts/06_cell_histogram_overlay_percentiles_log_normal_aspc_ki67.R")
+```
