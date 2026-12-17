@@ -8,7 +8,11 @@ git clone https://github.com/iamhealthy/qprat_paper.git path_to_your_freshly_cre
 
 ![An example in Windows PowerShell.](git_clone_example.png)
 
+*An example in Windows PowerShell.*
+
 ![Git clone result.](git_result_example.png)
+
+*Git clone result.*
 
 Then open the folder in `Positron`:
 
