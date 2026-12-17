@@ -24,23 +24,30 @@ You may also notice the protocol is not so automatic (i.e., you need to execute 
 ```{r table_s2}
 #| code-fold: true
 # R packages
-names <- c("tidyplots", "ggplot2", "dplyr", "stringr", "purrr", "rlang", "pak", "beepr")
-versions <- names |> 
+r_pkg_names <- c(
+  "tidyplots", "qprat", "ggplot2", "dplyr", "forcats", 
+  "readr", "rmarkdown", "scales", "tibble", "writexl", 
+  "fs", "gt", "jsonlite", "patchwork", "stringr", 
+  "purrr", "rlang", "beepr") |> 
+  sort()
+r_pkg_versions <- r_pkg_names |> 
   purrr::map_chr(
     .f = \(x) {
       as.character(packageVersion(x))
     }
   )
-note = rep("R package", length(names))
+r_pkg_note = rep("R package", length(r_pkg_names))
 
 softs <- tibble::tibble(
   names = c(
-    "QuPath", "R", names, 
-    "Python", "sys", "os", "pathlib", "pandas", "numpy", "fitter", "scipy"),
+    "QuPath", "R", r_pkg_names, 
+    "Python", "fitter", "numpy", "os", "pandas", 
+    "pathlib", "scipy", "sys"),
   versions = c(
-    "0.7.1", R.version.string, versions,
-    "3.13.9", "Standard library", "Standard library", "Standard library", "2.3.3", "2.3.5", "1.8.0", "1.16.3"),
-  note = c("QuPath", "R", note, "Python", rep("Python package", 7))
+    "0.7.1", R.version.string, r_pkg_versions,
+    "3.13.9",  "1.8.0", "2.3.5", "Standard library", "2.3.3", 
+    "Standard library", "1.16.3", "Standard library"),
+  note = c("QuPath", "R", r_pkg_note, "Python", rep("Python package", 7))
 ) |> 
   gt::gt() |> 
   gt::tab_header(
@@ -55,7 +62,7 @@ softs <- tibble::tibble(
 softs
 ```
 
-It is just for reference. Software with other versions that are not too far off should also work.
+It is just for reference. Software with other versions that are close should also work.
 
 # Create a folder to reproduce the result
 
@@ -81,6 +88,8 @@ fs::dir_create("aspc_pndrg1/01_qpproj_tissue")
 ```
 
 * Drag the dataset images to QuPath (i.e., add images to the QuPath project).
+
+  * Raw images can be downloaded from [https://zenodo.org/records/15297453](https://zenodo.org/records/15297453).
 
 * Create the folder `01_qpproj_tissue/01_config`.
 
@@ -153,6 +162,10 @@ fs::dir_copy(
 ```
 
 * Copy the pre-made file `stardist_config.csv`, which contains the infos of a model for detecting nuclei/cells, to the folder `01_config`.
+
+  * The pretrained model can be downloaded from [https://github.com/qupath/models/tree/main/stardist](https://github.com/qupath/models/tree/main/stardist).
+
+  * Do update the path of the model (e.g., "D:\Soft_RS\QuPath\StarDist\dsb2018_heavy_augment.pb") in `stardist_config.csv`.
 
 ```{r}
 #| eval: false
@@ -402,6 +415,8 @@ fs::dir_create("aspc_ki67/01_qpproj_tissue")
 
 * Drag the dataset images to QuPath (i.e., add images to the QuPath project).
 
+  * Raw images can be downloaded from [https://zenodo.org/records/15297453](https://zenodo.org/records/15297453).
+
 * Create the folder `01_qpproj_tissue/01_config`.
 
 ```{r}
@@ -475,6 +490,10 @@ fs::dir_copy(
 ```
 
 * Copy the pre-made file `stardist_config.csv`, which contains the infos of a model for detecting nuclei/cells, to the folder `01_config`.
+
+  * The pretrained model can be downloaded from [https://github.com/qupath/models/tree/main/stardist](https://github.com/qupath/models/tree/main/stardist).
+
+  * Do update the path of the model (e.g., "D:\Soft_RS\QuPath\StarDist\dsb2018_heavy_augment.pb") in `stardist_config.csv`.
 
 ```{r}
 #| eval: false
