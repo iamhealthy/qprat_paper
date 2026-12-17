@@ -1,7 +1,17 @@
 Suppose you have installed [git](https://git-scm.com/install/), [Quarto](https://quarto.org/docs/get-started/), [Positron](https://positron.posit.co/), R, and Python with proper configuration on your computer.
 
-Then follow the protocol described in `README.qmd`/`README.html` for repeating the work.
+Create a folder where you want to repeat the work, then `git clone` this repo to the folder.
 
-* `README.qmd` is ideal for some R code executions.
+```
+git clone https://github.com/iamhealthy/qprat_paper.git path_to_your_freshly_created_folder
+```
+
+![An example in Windows PowerShell.](git_clone_example.png)
+
+![Git clone result.](git_result_example.png)
+
+Then open the folder in `Positron`:
 
 * `README.html` is ideal for reading the protocol.
+
+* `README.qmd` is ideal for some R code executions.

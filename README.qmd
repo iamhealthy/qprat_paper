@@ -64,13 +64,6 @@ softs
 
 It is just for reference. Software with other versions that are close should also work.
 
-# Create a folder to reproduce the result
-
-```{r}
-#| eval: false
-fs::dir_create("path_to_your_folder_of_interest")
-```
-
 # The dataset aspc_pndrg1
 
 ```{r}
